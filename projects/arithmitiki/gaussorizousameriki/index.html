@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΟΡΙΖΟΥΣΑ ΜΕ GAUSS (ΜΕΡΙΚΗ).</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">Ορίζουσα με Gauss (μερική)</h2>
+              <div align="center"><a href="#" onClick="MM_openBrWindow('../php/orizousagaussmeriki/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                του είδους.</a>
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Από τη Γραμμική Άλγεβρα είναι γνωστό ότι, αν αλλάξουν θέση δυο 
+                γραμμές ενός πίνακα, η ορίζουσα του αλλάζει πρόσημο. Συνεπώς η 
+                ορίζουσα ενός ομαλού πίνακα Α με τη μέθοδο του Gauss με μερική 
+                οδήγηση θα είναι:</p>
+              <p align="center"><img src="word_files/image002.jpg" width="277" height="34"></p>
+              <p> όπου <img src="word_files/image004.jpg" width="102" height="25" align="absmiddle">τα 
+                οδηγά στοιχεία της μεθόδου και k ο αριθμός των μεταθετικών πινάκων 
+                <img src="word_files/image006.jpg" width="108" height="16" align="absmiddle">, 
+                που απαιτεί η εφαρμογή της μεθόδου, των διαφορετικών από τον μοναδιαίο 
+                πίνακα Ι . Με άλλα λόγια k είναι ο αριθμός των εναλλαγών δυο γραμμών, 
+                που απαιτείται, ώστε ο πίνακας Α κατά την εφαρμογή της μεθόδου 
+                του Gauss με μερική οδήγηση να πάρει πάνω τριγωνική μορφή. Τέλος 
+                είναι φανερό, ότι η μέθοδος του Jordan για τον υπολογισμό της 
+                ορίζουσας ενός ομαλού πίνακα, απαιτεί διπλάσιες ακριβώς πράξεις 
+                από εκείνες των αντίστοιχων μεθόδων του Gauss και για αυτό δεν 
+                χρησιμοποιείται ποτέ για τον υπολογισμό της τιμής της ορίζουσας 
+                ενός πίνακα. </p>
+            </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

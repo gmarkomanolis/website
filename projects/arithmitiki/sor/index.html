@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΜΕΘΟΔΟΣ SOR.</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">Μέθοδος SOR</h2>
+              <div align="center"><a href="#" onClick="MM_openBrWindow('../php/sor/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                του είδους.</a>
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Ας υποθέσουμε ότι η i συνιστώσα του διανύσματος x(k+1) της μεθόδου 
+                των Gauss -Seidel δίνεται από τη σχέση:</p>
+              <p align="center"><img src="word_files/image002.jpg" width="367" height="45" align="absmiddle"> 
+                (2.62)</p>
+              <p> και ύστερα από μια τροποποίηση n τελική τιμή νια την i συνιστώσα 
+                θα παίρνεται από τη σχέση </p>
+              <p align="center"><img src="word_files/image004.jpg" width="231" height="43" align="absmiddle">(2.63)</p>
+              <p> όπου <img src="word_files/image006.jpg" width="88" height="10" align="absmiddle">. 
+                Φυσικά για <img src="word_files/image008.jpg" width="33" height="11" align="absmiddle">, 
+                είναι φανερό από τη σχέση (2.63), ότι η <img src="word_files/image010.jpg" width="53" height="21" align="absmiddle">είναι 
+                ακριβώς η τιμή, που μας δίνει και η μέθοδος των Gauss - Seidel. 
+                Αντικαθιστώντας σύμφωνα με τη σχέση (2.62) στη σχέση (2.63) και 
+                κάνοντας πράξεις έχουμε τελικά:</p>
+              <p align="center"><img src="word_files/image012.jpg" width="320" height="44"> 
+                <br>
+                <img src="word_files/image014.jpg" width="177" height="42" align="absmiddle">(2.64)</p>
+              <p> όπου<img src="word_files/image016.jpg" width="64" height="13" align="absmiddle"> 
+                και <img src="word_files/image018.jpg" width="89" height="16" align="absmiddle">. 
+                Η σχέση (2.64) σε μορφή πινάκων, λαβαίνοντας υπόψη τον διαχωρισμό 
+                (2.55) του πίνακα Α , ισοδυναμεί με τη σχέση:</p>
+              <p align="center"> <img src="word_files/image020.jpg" width="332" height="55" align="absmiddle">(2.65)</p>
+              <p> όπου <img src="word_files/image022.jpg" width="89" height="15" align="absmiddle">. 
+                Η επαναληπτική μέθοδος (2.65) είναι γνωστή σαν μέθοδος διαδοχικής 
+                υπερχαλάρωσης και διεθνώς γνωστή σαν SOR (Successive Overrelaxation) 
+                μέθοδος. Η παράμετρος r ονομάζεται overrelaxation παράμετρος. 
+                Φυσικά ο επαναληπτικός πίνακας της μεθόδου είναι ο:</p>
+              <p align="center"><img src="word_files/image024.jpg" width="204" height="27" align="absmiddle"> 
+                (2.66)</p>
+              <p> και η σύγκλιση της ακολουθεί τους γενικούς κανόνες της γενικής 
+                επαναληπτικής μεθόδου. Σημειώνεται ότι και η SOR μέθοδος μπορεί 
+                να προκύψει από το διαχωρισμό (2.33) του πίνακα Α , αρκεί να πάρουμε:</p>
+              <p align="center"><img src="word_files/image026.jpg" width="307" height="43"></p>
+              <p> Εξάλλου σημειώνεται και εδώ ότι ο πίνακας Μ είναι εύκολα αντιστρέψιμος, 
+                για τους ίδιους ακριβώς λόγους, που ο αντίστοιχος πίνακας της 
+                μεθόδου των Gauss - Seidel ήταν εύκολα αντιστρέψιμος. Τέλος, επισημαίνουμε 
+                ότι η μέθοδος των Gauss - Seidel μπορεί να θεωρηθεί σαν υποπερίπτωση 
+                της S0R μεθόδου, αφού προκύπτει από αυτή για <img src="word_files/image028.jpg" width="38" height="10" align="absmiddle">. 
+              </p>
+            </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

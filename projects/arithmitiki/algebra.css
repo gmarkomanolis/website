@@ -1,0 +1,48 @@
+BODY {
+	FONT: 11px geneva, verdana, arial, sans-serif; SCROLLBAR-BASE-COLOR: #004A80
+}
+A { 
+   COLOR: #A67C52; TEXT-DECORATION: none
+}
+A:hover {
+	COLOR: #ff6600; TEXT-DECORATION: none
+}
+TABLE {
+	FONT: 12px geneva, verdana, arial, sans-serif; COLOR: #000000
+}
+.title {
+	FONT: bold 16px verdana, arial, sans-serif; COLOR: #000000
+}
+.subtitle {
+	FONT: bold 12px geneva, verdana, arial, sans-serif; COLOR: #000000
+}
+.copyright {
+	FONT: 11px geneva, verdana, arial, sans-serif; COLOR: #999999
+}
+.logo1 {
+	FONT: italic 32px verdana, geneva, verdana, arial, sans-serif; COLOR: #ffffff
+}
+.logo2 {
+	FONT: bold italic 32px verdana, geneva, verdana, arial, sans-serif; COLOR: #999999
+}
+.slogan {
+	FONT: bold italic 12px geneva, verdana, arial, sans-serif; COLOR: #c0c0c0
+}
+.biglink {
+	FONT: bold italic 12px verdana, arial, sans-serif; COLOR: #336600; TEXT-DECORATION: none
+}
+.biglink:hover {
+	FONT: bold italic 12px verdana, arial, sans-serif; COLOR: #ff6600; TEXT-DECORATION: none
+}
+.just {
+	TEXT-ALIGN: justify
+}
+.button {
+	BORDER-RIGHT: #ffffff 0px solid; BORDER-TOP: #ffffff 0px solid; PADDING-LEFT: 9px; FONT-WEIGHT: bold; FONT-SIZE: 9pt; BACKGROUND-IMAGE: url(picts/button.gif); PADDING-BOTTOM: 2px; BORDER-LEFT: #ffffff 0px solid; WIDTH: 125px; CURSOR: hand; COLOR: #ffffff; BORDER-BOTTOM: #ffffff 0px solid; FONT-FAMILY: arial, verdana, helvetica, sans; HEIGHT: 18px; BACKGROUND-COLOR: #cc9999; TEXT-ALIGN: left
+}
+.buttonon {
+	BORDER-RIGHT: #ffffff 0px solid; BORDER-TOP: #ffffff 0px solid; PADDING-LEFT: 9px; FONT-WEIGHT: bold; FONT-SIZE: 9pt; BACKGROUND-IMAGE: url(picts/buttonon.gif); PADDING-BOTTOM: 2px; BORDER-LEFT: #ffffff 0px solid; WIDTH: 125px; CURSOR: hand; COLOR: #ffff9c; BORDER-BOTTOM: #ffffff 0px solid; FONT-FAMILY: arial, verdana, helvetica, sans; HEIGHT: 18px; BACKGROUND-COLOR: #cc9999; TEXT-ALIGN: left
+}
+.whitecopy {
+	FONT: 11px geneva, verdana, arial, sans-serif; COLOR: #ffffff
+}

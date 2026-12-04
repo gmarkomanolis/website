@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΜΕΘΟΔΟΣ GAUSS ΜΕ ΜΕΡΙΚΗ ΟΔΗΓΗΣΗ.</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">Μέθοδος του Gauss με μερική οδήγηση</h2>
+              <div align="center"><a href="#" onClick="MM_openBrWindow('../php/gauss-meriki/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                του είδους.</a>
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Όπως είναι φανερό η εφαρμογή της μεθόδου του Gauss με Φυσική 
+                οδήγηση, για τη λύση ενός ομαλού γραμμικού συστήματος της μορφής 
+                (2.1), είναι αδύνατη αν κάποιο από τα οδηγά στοιχεία<img src="word_files/image002.jpg" width="113" height="27" align="absmiddle"> 
+                είναι μηδέν. Φυσικά αν <img src="word_files/image004.jpg" width="61" height="25" align="absmiddle">το 
+                σύστημα (2.1) δεν θα ήταν ομαλό και θα ήταν αδύνατη η λύση του, 
+                εκτός και είχαμε και<img src="word_files/image006.jpg" width="56" height="19" align="absmiddle"> 
+                οπότε θα είχαμε άπειρες λύσεις. Αν λοιπόν το σύστημα (2.1) είναι 
+                ομαλό και κάποιο των<img src="word_files/image008.jpg" width="128" height="25" align="absmiddle"> 
+                είναι μηδέν, αυτό μπορεί να το αποφύγει κανείς με εναλλαγή δυο 
+                εξισώσεων του συστήματος (2.1), έτσι ώστε το καινούργιο οδηγό 
+                στοιχείο<img src="word_files/image010.jpg" width="127" height="25" align="absmiddle"> 
+                να είναι διάφορο από το μηδέν. Αυτό μπορεί να γίνει με τους μεταθετικούς 
+                πίνακες, που δεν είναι παρά οι πίνακες που έχουν σαν γραμμές μια 
+                μετάθεση των γραμμών του μοναδιαίου πίνακα Ι και είναι ορθογώνιοι 
+                πίνακες. Ειδικά για την εναλλαγή δυο γραμμών ενός πίνακα, έστω 
+                των γραμμών i και j στη σειρά, ο μεταθετικός πίνακας θα είναι:</p>
+              <p align="center"><img src="word_files/image012.jpg" width="489" height="161"></p>
+              <p> Έτσι στο πρώτο βήμα της απαλοιφής Gauss, για να εξασφαλίσουμε 
+                &Ki' Φο, έχουμε στην αρχή πολλαπλασιασμό της σχέσης (2.2) με ένα 
+                μεταθετικό πίνακα <img src="word_files/image016.jpg" width="18" height="17" align="absmiddle">της 
+                μορφής (2.22) από αριστερά και ύστερα με τον πίνακα<img src="word_files/image018.jpg" width="18" height="17" align="absmiddle"> 
+                της παραγράφου 2.4.1.1, δηλαδή στο πρώτο βήμα το ισοδύναμο προς 
+                το (2.2) γραμμικό σύστημα, που προκύπτει, είναι το:</p>
+              <p align="center"><img src="word_files/image020.jpg" width="113" height="18"></p>
+              <p> Φυσικά αν από την αρχή το<img src="word_files/image022.jpg" width="37" height="23" align="absmiddle"> 
+                είναι διαφορετικό από το μηδέν, τότε ο μεταθετικός πίνακας <img src="word_files/image016.jpg" width="18" height="17" align="absmiddle">θα 
+                είναι ο μοναδιαίος πίνακας Ι . Στο δεύτερο βήμα, ακολουθώντας 
+                την πορεία του πρώτου βήματος, έχουμε καταρχήν το ισοδύναμο προς 
+                το (2.2) γραμμικό σύστημα:</p>
+              <p align="center"><img src="word_files/image024.jpg" width="140" height="17"></p>
+              <p> όπου ο μεταθετικός πίνακας <img src="word_files/image026.jpg" width="17" height="11" align="absmiddle">εξασφαλίζει 
+                <img src="word_files/image028.jpg" width="176" height="20">από 
+                μόνο του) και στη συνέχεια πολλαπλασιασμό της τελευταίας σχέσης 
+                πινάκων με τον πίνακα <img src="word_files/image030.jpg" width="27" height="15" align="absmiddle">της 
+                παραγράφου 2.4.1.1 από αριστερά, οπότε έ­χουμε το ισοδύναμο σύστημα 
+                προς το (2.2):</p>
+              <p align="center"><img src="word_files/image032.jpg" width="168" height="16"> 
+              </p>
+              <p>Τελικά, ύστερα από n-3 βήματα ακόμη της ίδιας μορφής, θα έχουμε 
+                για λύση το ισοδύναμο προς το (2.2) πάνω τριγωνικό γραμμικό σύστημα:</p>
+              <p align="center"><img src="word_files/image036.jpg" width="75" height="14"></p>
+              <p> όπου:</p>
+              <p align="center"><img src="word_files/image038.jpg" width="250" height="18"></p>
+              <p> Ακριβώς η διαδικασία αυτή μας οδηγεί στην απαλοιφή κατά Gauss 
+                με μερική οδήγηση. Η ιδέα είναι πως, αντί να εξασφαλίζουμε σε 
+                κάθε βήμα οδηγό στοιχείο <img src="word_files/image040.jpg" width="129" height="20" align="absmiddle">, 
+                χρησιμοποιούμε στο i βήμα εκείνο τον μεταθετικό πίνακα<img src="word_files/image042.jpg" width="103" height="19" align="absmiddle"> 
+                για τον οποίο έχουμε:</p>
+              <p align="center"><img src="word_files/image044.jpg" width="189" height="24"></p>
+              <p> για κάθε<img src="word_files/image046.jpg" width="81" height="13" align="absmiddle"> 
+                <br>
+                <br>
+                Φυσικά έχουμε και τη μέθοδο του Gauss με ολική οδήγηση. Σ'αυτή 
+                την περίπτωση με μεταθετικούς πίνακες φέρνουμε σαν οδηγό στοιχείο<img src="word_files/image050.jpg" width="66" height="28" align="absmiddle"> 
+                <img src="word_files/image048.jpg" width="54" height="15">στο 
+                i βήμα εκείνο το στοιχείο για το οποίο έχουμε:</p>
+              <p align="center"><img src="word_files/image052.jpg" width="227" height="27"></p>
+              <p> Σημειώνεται εδώ ότι η μέθοδος του Gauss με ολική οδήγηση περιορίζει 
+                τα σφάλματα στρογγύλευσης στο ελάχιστο, επειδή οι πολλαπλασιαστές 
+                είναι απόλυτα μικρότεροι της μονάδος και παίρνουν τη μικρότερη 
+                δυνατή τιμή, είναι όμως πολύπλοκη στην εφαρμογή της. Γι αυτό στην 
+                πράξη συνιστάται η μέθοδος του Gauss με μερική οδήγηση, η οποία 
+                είναι ευκολότερη στην εφαρμογή της και περιορίζει αρκετά τα σφάλματα 
+                στρογγύλευσης, αφού και σε αυτή οι πολλαπλασιαστές είναι απόλυτα 
+                μικρότεροι της μονάδος, δεν παίρνουν όμως και τη μικρότερη δυνατή 
+                τιμή. Επίσης σημειώνεται ότι με τη μέθοδο του Gauss με μερική 
+                οδήγηση, η LU-ανάλυση του πίνακα Α των συντελεστών των αγνώστων 
+                ενός γραμμικού συστήματος είναι ισοδύναμη με την LU-ανάλυση της 
+                μεθόδου του Gauss με φυσική οδήγηση, πλην όμως οι πίνακες L και 
+                U στην μια μέθοδο είναι διαφορετικοί από εκείνους της άλλης μεθόδου. 
+              </p>
+            </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

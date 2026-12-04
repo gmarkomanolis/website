@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- LU - ΑΝΑΛΥΣΗ.</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">LU - Ανάλυση</h2>
+              <div align="center"> 
+                <p><a href="#" onClick="MM_openBrWindow('../php/luanalisi/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                  εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                  του είδους.</a></p>
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Από τη σχέση (2.17) έχουμε:</p>
+              <p align="center"><img src="word_files/image002.jpg" width="130" height="35"></p>
+              <p> Όπου ο πίνακας:</p>
+              <p align="center"><img src="word_files/image004.jpg" width="189" height="36"></p>
+              <p> είναι ένας κάτω τριγωνικός πίνακας με μονάδες τα διαγώνια στοιχεία 
+                του. Είναι γνωστό από τη Γραμμική Άλγεβρα ότι ο αντίστροφος ενός 
+                κάτω τριγωνικού πίνακα, αν υπάρχει, είναι κάτω τριγωνικός πίνακας. 
+                Στη συγκεκριμένη περίπτωση είναι εύκολο να δει κανείς, με μεθόδους 
+                που θα αναπτύξουμε στη συνέχεια για την εύρεση του αντιστρόφου 
+                ενός πίνακα, ότι ο αντίστροφος του πίνακα L1 είναι:</p>
+              <p align="center"><img src="word_files/image006.jpg" width="333" height="147"></p>
+              <p> του πίνακα L2 είναι:</p>
+              <p align="center"><img src="word_files/image008.jpg" width="410" height="147"></p>
+              <p> οπότε, επειδή:</p>
+              <p align="center"><img src="word_files/image010.jpg" width="280" height="49"></p>
+              <p> έχουμε:</p>
+              <p align="center"><img src="word_files/image012.jpg" width="498" height="152"></p>
+              <p> θα πρέπει να σημειωθεί εδώ ότι:</p>
+              <p align="center"><img src="word_files/image014.jpg" width="428" height="141"></p>
+              <p> Εξάλλου, από την κατασκευή της μεθόδου του Gauss με φυσική οδήγηση 
+                έχουμε ότι:</p>
+              <p align="center"><img src="word_files/image016.jpg" width="111" height="26"></p>
+              <p> όπου U πάνω τριγωνικός πίνακας, που δίνεται από τους συντελεστές 
+                των αγνώστων του γραμμικού συστήματος (2.13). Τότε n σχέση (2.19), 
+                έχοντας υπόψη τη σχέση (2.18), ισοδυναμεί με τη σχέση:</p>
+              <p align="center"><img src="word_files/image018.jpg" width="134" height="27"></p>
+              <p> Η σχέση (2.20) αποδεικνύει ότι κάθε ομαλός πίνακας Α , για τον 
+                οποίο μπορεί να εφαρμοστεί η απαλοιφή κατά Gauss με φυσική οδήγηση, 
+                διασπάται σε γινόμενο δυο τριγωνικών πινάκων, ενός κάτω τριγωνικού 
+                πίνακα<img src="word_files/image022.jpg" width="45" height="18" align="absmiddle"> 
+                και ενός πάνω τριγωνικού πίνακα U . Τη διάσπαση αυτή ακριβώς ενός 
+                πίνακα A την ονομάζουμε LU - ανάλυση. Αποδεικνύεται ότι σε κάθε 
+                πίνακα Α , ανεξάρτητα της εφαρμογής της μεθόδου του Gauss με φυσική 
+                οδήγηση ή όχι, μπορούμε να κάνουμε LU-ανάλυση. Αυτό μπορεί να 
+                γίνει ακόμη και όταν ο πίνακας Α είναι μη αντιστρέψιμος, πράγμα 
+                που έχει σαν αποτέλεσμα και ο πίνακας U να είναι μη αντιστρέψιμος. 
+                Το να είναι γνωστή η LU-ανάλυση, δηλαδή:</p>
+              <p align="center"><img src="word_files/image024.jpg" width="115" height="27"></p>
+              <p> όπου L κάτω τριγωνικός πίνακας και U πάνω τριγωνικός πίνακας 
+                για ένα πίνακα Α εκ των προτέρων είναι πολύ σημαντικό πράγμα. 
+                Κι αυτό γιατί τότε η λύση x του γραμμικού συστήματος (2.2) μπορεί 
+                να προκύψει από τη λύση των δυο παρακάτω τριγωνικών συστημάτων:</p>
+              <p align="center"><img src="word_files/image026.jpg" width="465" height="40"></p>
+              <p> αφού:</p>
+              <p align="center"><img src="word_files/image028.jpg" width="327" height="25"></p>
+              <p> όπου <img src="word_files/image030.jpg" width="57" height="16" align="absmiddle"><br>
+                Η λύση των γραμμικών συστημάτων (2.21) γίνεται απλά, αφού το πρώτο 
+                είναι κάτω τριγωνικό, άρα η λύση του δίνεται με προς τα εμπρός 
+                αντικατάσταση, ενώ το δεύτερο είναι πάνω τριγωνικό και η λύση 
+                του θα δίνεται με προς τα πίσω αντικατάσταση. Τέλος θα πρέπει 
+                να σημειωθεί εδώ ότι με αφορμή την LU - ανάλυση έχουν αναπτυχτεί 
+                διάφοροι μέθοδοι, οι λεγόμενες συμπαγείς μέθοδοι νια την επίλυση 
+                γραμμικών συστημάτων, γνωστότερες των οποίων είναι οι μέθοδοι 
+                Doolittle, Crout και η μέθοδος του Cholesky για πραγματικούς συμμετρικούς 
+                πίνακες και θετικά ορισμένους. Οι μέθοδοι αυτές στηρίζονται στην 
+                ανάλυση του πίνακα Α σε γινόμενο τριών πινάκων, ενός κάτω τριγωνικού 
+                L με μονάδες τα διαγώνια στοιχεία του, ενός διαγωνίου D και ενός 
+                πάνω τριγωνικού U με μονάδες τα διαγώνια στοιχεία του (A=LDU) 
+                η περιγραφή όμως και ανάπτυξη αυτών των μεθόδων είναι πέρα από 
+                το σκοπό αυτών των Σημειώσεων. </p>
+            </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

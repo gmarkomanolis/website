@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΑΝΤΙΣΤΡΟΦΟΣ ΟΜΑΛΟΥ ΠΙΝΑΚΑ.</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">Αντίστροφος ομαλού πίνακα και λυση<br>
+                συστήματος ΑΧ=Β</h2>
+              <div align="center"><a href="#" onClick="MM_openBrWindow('../php/antistrofos/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                του είδους.</a>
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Έστω ότι έχουμε για λύση την εξίσωση πινάκων</p>
+              <p align="center"><img src="word_files/image002.jpg" width="53" height="21" align="absmiddle">(2.29)</p>
+              <p> όπου Α είναι ένας nxn πίνακας και X , Β nxm πίνακες (Α , Β γνωστοί 
+                πίνακες και X άγνωστος πίνακας). Είναι φανερό ότι, αν ο πίνακας 
+                Α είναι ομαλός, η λύση της παραπάνω εξίσωσης πινάκων θα είναι:</p>
+              <p align="center"><img src="word_files/image008.jpg" width="67" height="22" align="absmiddle"> 
+                (2.30) </p>
+              <p>Από την παραπάνω παρατήρηση το συμπέρασμα που βγαίνει αμέσως 
+                είναι ότι, μπορεί κανείς να λύσει m γραμμικά συστήματα συγχρόνως 
+                αρκεί αυτά να έχουν τον ίδιο πίνακα συντελεστών των αγνώστων. 
+                Στην πράξη για την αντιμετώπιση τέτοιων προβλημάτων ακολουθείται 
+                η μέθοδος του Gauss με φυσική ή μερική οδήγηση. Η μόνη διαφορά 
+                είναι ότι, αντί να υπάρχει μια στήλη στο δεύτερο μέλος, υπάρχουν 
+                m στη σειρά στήλες και κάθε μια δίνει τη λύση του αντίστοιχου 
+                συστήματος:</p>
+              <p align="center"><img src="word_files/image010.jpg" width="134" height="22"></p>
+              <p> όπου<img src="word_files/image012.jpg" width="55" height="17" align="absmiddle"> 
+                και <img src="word_files/image014.jpg" width="78" height="23" align="absmiddle"><br>
+                Αν τώρα <img src="word_files/image016.jpg" width="118" height="18" align="absmiddle">όπου 
+                Ι ο μοναδιαίος πίνακας τάξης n , η σχέση (2.29) γίνεται:</p>
+              <p align="center"> <img src="word_files/image018.jpg" width="44" height="22" align="absmiddle">(2.31) 
+              </p>
+              <p>οπότε, αν ο Α είναι ομαλός πίνακας, από τη σχέση (2.31) έχουμε:</p>
+              <p align="center"><img src="word_files/image020.jpg" width="60" height="22" align="absmiddle"> 
+                (2.32)</p>
+              <p> Οι σχέσεις (2.31) και (2.32) πλέον σημαίνουν ότι, η εύρεση του 
+                αντιστρόφου ενός ομαλού πίνακα A n τάξης, ανάγεται στην επίλυση 
+                n γραμμικών συστημάτων με τον ίδιο πίνακα αγνώστων Α και δεύτερα 
+                μέλη τις στήλες του μοναδιαίου πίνακα τάξης n . Η λύση του καθενός 
+                γραμμικού συστήματος στη σειρά, θα δίνει στη σειρά την αντίστοιχη 
+                στήλη του αντιστρόφου <img src="word_files/image022.jpg" width="23" height="23" align="absmiddle">του 
+                πίνακα Α . Σημειώνεται εδώ, ότι και η μέθοδος του Jordan θα μπορούσε 
+                να χρησιμοποιηθεί για την εύρεση του αντίστροφου ενός ομαλού πίνακα 
+                Α . Σύμφωνα με την παράγραφο 2.4.4 όμως κάτι τέτοιο δεν συνιστάται. 
+              </p>
+            </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

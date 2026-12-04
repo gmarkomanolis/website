@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΤΜΗΜΑ ΜΑΘΗΜΑΤΙΚΩΝ, ΠΑΝΕΠΙΣΤΗΜΙΟ ΙΩΑΝΝΙΝΩΝ, ΕΛΛΑΔΑ.</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="algebra.css" rel="stylesheet" type="text/css">
+</head>
+<body bgcolor="#333333" background="images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="48%" valign="middle" bgcolor="#FFFFFF"> &nbsp;<strong>&nbsp;Επιλέξτε 
+            διαδικασία: </strong> <ul>
+              <li><a href="gausssimple/">Μέθοδος του Gauss (απλή μορφή)</a></li>
+              <br>
+              <li><a href="gaussmeriki/">Μέθοδος του Gauss με μερική οδήγηση</a></li>
+              <br>
+              <li><a href="gaussfisiki/">Μέθοδος του Gauss με φυσική οδήγηση</a></li>
+              <br>
+              <li><a href="luanalisi/">LU - Ανάλυση</a></li>
+              <br>
+              <li><a href="jordan/">Μέθοδος του Jordan</a></li>
+              <br>
+              <li><a href="gaussorizousafisiki/">Ορίζουσα με Gauss (φυσική)</a></li>
+              <br>
+              <li><a href="gaussorizousameriki/">Ορίζουσα με Gauss (μερική)</a></li>
+              <br>
+              <li><a href="antistrofos/">Αντίστροφος ομαλού πίνακα και λυση<br>
+                συστήματος ΑΧ=Β</a></li>
+              <br>
+              <li><a href="jacobi/">Μέθοδος του Jacobi</a></li>
+              <br>
+              <li><a href="gauss-seidel/">Μέθοδος των Gauss-Seidel</a></li>
+              <br>
+              <li><a href="sor/">Μέθοδος SOR</a></li>
+            </ul></td>
+          <td width="1%" background="images/tableline.gif"></td>
+          <td width="51%" valign="middle" bgcolor="#FFFFFF"><div align="center">ΑΡΙΘΜΗΤΙΚΗ 
+              ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ<br>
+              Tομέας Δ: Eφαρμοσμένων Mαθηματικών και Mηχανικής Έρευνας<br>
+              <br>
+              <img src="images/mathematica.gif" width="185" height="150"><br>
+            </div>
+            <div align="left"> 
+              <p>&nbsp;&nbsp;&nbsp;Σε αυτήν την ιστοσελίδα μπορείτε να βρείτε 
+                πληροφορίες σχετικές με την αριθμητική επίλυση γραμμικών συστημάτων, 
+                ενώ συγχρόνως έχετε την δυνατότητα εύρεσης αποτελεσμάτων γράμμικών 
+                συστημάτων επιλέγοντας μια από τις διαδικασίες που βρίσκονται 
+                στην λίστα αριστερά. Σκοπός της σελίδας είναι η ενημέρωσή σας 
+                και η επαλήθευση των αποτελεσμάτων σας. </p>
+              <p>&nbsp;</p>
+            </div></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΟΡΙΖΟΥΣΑ ΜΕ GAUSS (ΦΥΣΙΚΗ).</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">Ορίζουσα με Gauss (φυσική)</h2>
+              <div align="center"><a href="#" onClick="MM_openBrWindow('../php/orizousagaussfisiki/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                του είδους.</a>
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Είναι γνωστό από τη Γραμμική Άλγεβρα ότι, αν προστεθούν πολλαπλάσια 
+                των στοιχείων μιας γραμμής ενός πίνακα στα αντίστοιχα στοιχεία 
+                μιας άλλης γραμμής, η τιμή της ορίζουσας του πίνακα,<img src="word_files/image002.jpg" width="47" height="14" align="absmiddle"> 
+                , δεν αλλάζει. Στην μέθοδο του Gauss με φυσική οδήγηση, αν μπορεί 
+                να εφαρμοστεί και εφόσον θεωρηθεί ότι αυτή εφαρμόζεται μόνο στον 
+                πίνακα Α του γραμμικού συστήματος (2.2) και όχι στο σταθερό διάνυσμα 
+                b , π μόνη ενέργεια που γίνεται είναι η παραπάνω, πρόσθεση δηλαδή 
+                στις γραμμές του πίνακα Α κάποιου πολλαπλάσιου μιας άλλης γραμμής 
+                του πίνακα Α. Συνεπώς η ορίζουσα του πίνακα Α θα είναι ίση με 
+                την ορίζουσα του τριγωνικού πίνακα της σχέσης (2.13):</p>
+              <p align="center"><img src="word_files/image004.jpg" width="205" height="150"></p>
+              <p> Αλλά η ορίζουσα ενός τριγωνικού πίνακα είναι ίση με το γινόμενο 
+                των διαγωνίων στοιχείων του. Συνεπώς η ορίζουσα ενός ομαλού πίνακα 
+                με την απαλοιφή κατά Gauss με φυσική οδήγηση θα είναι ίση με το 
+                γινόμενο των οδηγών στοιχείων <img src="word_files/image008.jpg" width="109" height="28" align="absmiddle">, 
+                δηλαδή:</p>
+              <p align="center"><img src="word_files/image006.jpg" width="228" height="39"></p>
+            </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

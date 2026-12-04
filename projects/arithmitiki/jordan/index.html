@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΜΕΘΟΔΟΣ ΤΟΥ JORDAN.</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">Μέθοδος του Jordan</h2>
+              <div align="center"><a href="#" onClick="MM_openBrWindow('../php/jordan-fisiki/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                του είδους.</a> 
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Η μέθοδος του Jordan συνίσταται σε μια συστηματική απαλοιφή των 
+                στοιχείων του πίνακα A στο γραμμικό σύστημα (2.2) με σκοπό το 
+                μετασχηματισμό του σε ένα διαγώνιο σύστημα, ισοδύναμο με αυτό, 
+                της μορφής:</p>
+              <p align="center"><img src="word_files/image002.jpg" width="455" height="128"></p>
+              <p> οπότε η λύση του θα είναι</p>
+              <p align="center"><img src="word_files/image004.jpg" width="202" height="63"></p>
+              <p> όπου <img src="word_files/image006.jpg" width="60" height="29" align="absmiddle">για 
+                κάθε <img src="word_files/image008.jpg" width="69" height="22" align="absmiddle">. 
+                Τα στοιχεία <img src="word_files/image010.jpg" width="102" height="21" align="absmiddle">και 
+                στη μέθοδο του Jordan τα ονομάζουμε οδηγά στοιχεία και τις εξισώσεις 
+                του γραμμικού συστήματος στις οποίες ανήκουν οδηγές εξισώσεις. 
+                Αν εργαστούμε με πίνακες, όπως στη μέθοδο του Gauss με φυσική 
+                οδήγηση, μπορεί κανείς να βρει ένα πίνακα J , έτσι ώστε:</p>
+              <p align="center"><img src="word_files/image012.jpg" width="111" height="23"></p>
+              <p> όπου:</p>
+              <p align="center"><img src="word_files/image014.jpg" width="48" height="17"></p>
+              <p> διαγώνιος πίνακας. Εδώ ο πίνακας J , ο αντίστοιχος του πίνακα 
+                L στη μέθοδο του Gauss, θα είναι γινόμενο των πινάκων των πολλαπλασιαστών</p>
+              <p align="center"><img src="word_files/image016.jpg" width="209" height="56"></p>
+              <p> αντίστοιχων των πινάκων των πολλαπλασιαστών στη μέθοδο του Gauss 
+                Li|i= <img src="word_files/image018.jpg" width="53" height="17" align="absmiddle">, 
+                όπου:</p>
+              <p align="center"><img src="word_files/image020.jpg" width="64" height="18"></p>
+              <p align="center"><img src="word_files/image022.jpg" width="228" height="164"> 
+              </p>
+              <p align="left">με:</p>
+              <p align="center"><img src="word_files/image024.jpg" width="287" height="54"></p>
+              <p>Σημειώνεται ότι ο πίνακας:</p>
+              <p align="center"><img src="word_files/image026.jpg" width="248" height="37"></p>
+              <p> δεν είναι γνωστή μορφή σε σχέση με τα στοιχεία l<font size="-3">ij</font> 
+                | i=/=jτων πινάκων <img src="word_files/image030.jpg" width="89" height="20" align="absmiddle">, 
+                όπως συνέβαινε για τον πίνακα L στη σχέση (2.18) για τη μέθοδο 
+                του Gauss με φυσική οδήγηση. Επίσης σημειώνεται ότι με ανάλογο 
+                τρόπο, όπως και στη μέθοδο του Gauss με μερική ή ολική οδήγηση 
+                , μπορούμε να κατασκευάσουμε αντίστοιχα τη μέθοδο του Jordan με 
+                μερική ή ολική οδήγηση. </p>
+            </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->

@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<TITLE>ΑΡΙΘΜΗΤΙΚΗ ΓΡΑΜΜΙΚΗ ΑΛΓΕΒΡΑ - ΜΕΘΟΔΟΙ ΚΑΙ ΕΠΙΛΥΣΕΙΣ ΓΡΑΜΜΙΚΩΝ ΣΥΣΤΗΜΑΤΩΝ 
+- ΜΕΘΟΔΟΣ GAUSS ΜΕ ΦΥΣΙΚΗ ΟΔΗΓΗΣΗ.</TITLE>
+<META NAME="Description" CONTENT="Πανεπιστήμιο Ιωαννίνων, Τμήμα Μαθηματικών - Αριθμητική επίλυση γραμμικών συστημάτων. Αναλυτική θεωρία και διαδικτυακές εφαρμογές για την έυρεση λύσεων.">
+<META NAME="KeyWords" CONTENT="mathematics,ioannina,university,algebra,gauss,seidel,jordan,jacobi,sor,applications,μαθηματικα,ιωαννινα,αλγεβρα,αναλυση,γραμμικα συστηματα,εξισωσεις,επιλυση,εφαρμογη,εφαρμογες,διαδικτυακη">
+<META NAME="AUTHOR" CONTENT="giorgos@markomanolis.com,zantehotels@yahoo.gr">
+<meta NAME="revisit-after" CONTENT="4 weeks">
+<meta NAME="distribution" CONTENT="Global">
+<meta NAME="robots" CONTENT="index,follow">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-7">
+<link href="../algebra.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_openBrWindow(theURL,winName,features) { //v2.0
+  window.open(theURL,winName,features);
+}
+//-->
+</script>
+</head>
+<body bgcolor="#333333" background="../images/back.gif" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="770" height="436" border="0" cellpadding="1" cellspacing="1" bgcolor="#000000">
+  <tr> 
+    <td valign="top"> <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="770" height="110">
+              <param name="movie" value="../flash/head.swf">
+              <param name="quality" value="high">
+              <embed src="../flash/head.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="770" height="110"></embed></object></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp;</td>
+        </tr>
+      </table>
+      <table width="770" height="296" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF">
+        <tr> 
+          <td width="100%" valign="top" bgcolor="#FFFFFF"><blockquote> 
+              <h2 align="center">Μέθοδος του Gauss με φυσική οδήγηση</h2>
+              <div align="center"><a href="#" onClick="MM_openBrWindow('../php/gauss-fisiki/index.html','pop','scrollbars=yes,resizable=yes,width=700,height=500')">Πατήστε 
+                εδώ για χρήση διαδικτυακής εφαρμογής επίλυσης συστημάτων αυτού 
+                του είδους.</a>
+                <p> <a href="../index.html"><strong>Επιστροφή στην αρχική</strong></a></p>
+              </div>
+              <hr color="#000000">
+              <p>Υποθέτουμε ότι έχουμε να επιλύσουμε ένα ομαλό πραγματικό γραμμικό 
+                σύστημα της μορφής (2.1) ή ισοδύναμα της μορφής (2.2). Για την 
+                ομοιόμορφη περιγραφή της μεθόδου συμβολίζουμε με <img src="word_files/image002.jpg" width="175" height="23" align="absmiddle"> 
+                τα δεδομένα <img src="word_files/image004.jpg" width="168" height="19" align="absmiddle">αντίστοιχα 
+                του συστήματος (2.1).<br>
+                Έστω <img src="word_files/image006.jpg" width="59" height="28" align="absmiddle">. 
+                Τότε σύμφωνα με το σκεπτικό, που έχει σαν αποτέλεσμα τις σχέσεις 
+                (2.13), στο πρώτο βήμα εφαρμογής της μεθόδου θέλουμε την απαλοιφή 
+                όλων την <img src="word_files/image008.jpg" width="107" height="22" align="absmiddle">. 
+                Αυτό εύκολα μπορεί να το πετύχει κανείς, αν πολλαπλασιάσει την 
+                πρώτη εξίσωση του γραμμικού συστήματος (2.1) με τον πολλαπλασιαστή:</p>
+              <p align="center"><img src="word_files/image010.jpg" width="148" height="57"> 
+              </p>
+              <p>και την προσθέσει στην i εξίσωση του, για κάθε <img src="word_files/image012.jpg" width="67" height="13" align="absmiddle">. 
+                Στην ουσία αυτό πετυχαίνεται αν πολλαπλασιάσουμε από αριστερά 
+                τη σχέση (2.2) με τον κάτω τριγωνικό πίνακα:</p>
+              <p align="center"><img src="word_files/image014.jpg" width="316" height="156"> 
+              </p>
+              <p>Τότε θα έχουμε για λύση το ισοδύναμο προς το (2.1) γραμμικό σύστημα:</p>
+              <p align="center"><img src="word_files/image016.jpg" width="541" height="268"></p>
+              <p> Σημειώνεται ότι το στοιχείο<img src="word_files/image018.jpg" width="39" height="27" align="absmiddle"> 
+                θα το ονομάζουμε οδηγό στοιχείο και την εξίσωση, που ανήκει, οδηγό 
+                εξίσωση. Έστω τώρα a,,'^o . Τότε , στο δεύτερο βήμα εφαρμογής 
+                της μεθόδου, θεωρούμε το a^ στο σύστημα (2.15) σαν οδηγό στοιχείο 
+                και την εξίσωση, που ανήκει, σαν οδηγό εξίσωση. Στην ουσία, σύμφωνα 
+                και με το σκεπτικό του πρώτου Βήματος, θέλουμε την απαλοιφή των 
+                <img src="word_files/image020.jpg" width="109" height="26" align="absmiddle">. 
+                Αυτό πετυχαίνεται, αν πολλαπλασιάσουμε από αριστερά τη σχέση</p>
+              <p align="center"><img src="word_files/image022.jpg" width="136" height="33"></p>
+              <p> δηλαδή τη σχέση (2.15), με τον κάτω τριγωνικό πίνακα:</p>
+              <p align="center"><img src="word_files/image024.jpg" width="323" height="140"></p>
+              <p> όπου οι πολλαπλασιαστές <img src="word_files/image026.jpg" width="107" height="20" align="absmiddle">δίνονται 
+                τώρα από τη σχέση:</p>
+              <p align="center"><img src="word_files/image028.jpg" width="163" height="69"></p>
+              <p> οπότε το γραμμικό σύστημα (2.15) ισοδυναμεί με το γραμμικό σύστημα:</p>
+              <p align="center"><img src="word_files/image030.jpg" width="395" height="200"></p>
+              <p> Είναι φανερό πλέον πως αν συνεχίσουμε κατά τον ίδιο τρόπο, όπως 
+                στα δυο προηγούμενα βήματα, τελικά ύστερα από n-3 βήματα ακόμη, 
+                το γραμμικό σύστημα:</p>
+              <p align="center"><img src="word_files/image032.jpg" width="473" height="32"></p>
+              <p> δεν θα είναι παρά ένα γραμμικό σύστημα της μορφής (2.13) και 
+                η λύση του θα προκύπτει από τις σχέσεις (2.14). Αυτό φυσικά μπορεί 
+                να γίνει αν όλα τα οδηγά στοιχεία <img src="word_files/image034.jpg" width="118" height="28" align="absmiddle">, 
+                που προκύπτουν, είναι διάφορα από το μηδέν. Η διαδικασία αυτή, 
+                αν μπορεί να εφαρμοστεί, είναι γνωστή και σαν απαλοιφή κατά Gauss 
+                με φυσική οδήγηση. <br>
+              </p></p>
+              </blockquote></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td height="60" valign="bottom" background="../images/bottom-background.gif"> 
+            <table width="100%"  height="60" cellpadding="0" cellspacing="0">
+              <tr> 
+                <td width="58%" valign="middle"><strong><font color="#FFFFFF">Δημιουργία:</font></strong> 
+                  <a href="mailto:giorgos@markomanolis.com">Μαρκομανώλης Γεώργιος</a> 
+                  - <a href="mailto:zantehotels@yahoo.gr">Παπαδάτος Μάρκος</a><br> 
+                  <font  class="copyright">&reg; Τμήμα Μαθηματικών - Ιωάννινα 
+                  2004</font></td>
+                <td width="30%">&nbsp;</td>
+                <td width="12%" valign="bottom">&nbsp; </td>
+              </tr>
+            </table></td>
+        </tr>
+      </table>
+      <table width="770" border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td background="../images/bluebar.gif">&nbsp; </td>
+        </tr>
+      </table></td>
+  </tr>
+</table>
+</body>
+</html>
+<!-- HTML Template, images and most photos of  this site are copyrighted by Giorgos Markomanolis and Markos Papadatos -->
